@@ -55,28 +55,53 @@ The bridge automatically sets `TEXT_ENCODER_DEVICE=cpu` so text encoding stays o
 
 ## Key features
 
-<details>
-<summary><strong>Kimodo Bridge 0.5.0 — Generation &amp; retargeting</strong></summary>
+All UI captures below were taken directly in **Blender 5.1.1** using the exact public `kimodo_bridge.py` and `kimodo_path_director.py` scripts with original procedural viewport proxies (no Mixamo or third-party character meshes).
 
-- **Prompt generation:** Enter custom prompts or use built-in presets, then run `kimodo.scripts.generate` in your isolated conda environment with logs captured in `logs/blender_addon.log`.
-- **BVH import & cleanup:** Import the latest generated BVH with quick scale presets and rescale selected Kimodo armatures.
-- **Retargeting options:**
-  - **Rokoko-style helper-bone bake** (recommended for mismatched/Mixamo rigs): builds target-rest helper bones, constrains the target, and bakes visual keyframes.
-  - **Rig transform helpers:** inspect object rotation/scale and normalize Mixamo-style transforms inside the current scene.
-  - **Lightweight Mixamo constraint fallback** and **optional [Simple Retarget Tool](https://github.com/cgvirus/Simple-Retarget-Tool-Blender) hook** (non-Mixamo rigs).
-  - **Safety helpers:** preview bone mapping, align source to target, apply conservative retarget defaults, clear target animation, and bake actions.
-- **Optional demo server controls:** check or launch a local server on `127.0.0.1:7860` via your own `launch_demo.ps1`.
+### Kimodo Bridge 0.5.0 — Generation & retargeting
 
-</details>
+**Prompt generation & BVH import** — Enter custom prompts or use built-in presets (`Simple Walk`, `Combat Dodge`, `Injured Limp`, `Sneak / Crouch`, `Zombie Motion`, `Heavy Carry`), then run `kimodo.scripts.generate` in your isolated conda environment with logs captured in `logs/blender_addon.log`.
 
-<details>
-<summary><strong>Kimodo Path Director 2.2.0 — Curve &amp; constraint authoring</strong></summary>
+![Real Blender 5.1.1 UI with the Kimodo Bridge panel showing prompt presets, Generate From Prompt, Import Settings and a multi-beat BVH clip scrubbing along the Timeline](examples/ui-01-prompt-bvh.gif)
 
-- **Draw or edit routes:** author open, single-spline Poly or Bézier curves directly in the viewport.
-- **Obstacle-aware path fitting:** adjust routes over scene obstacles before exporting timed XZ waypoints.
-- **Preview & generate:** refresh the motion plan, inspect timing/heading and pose or limb targets, then run **Generate Along Path** through Kimodo Bridge.
+*Locally generated multi-beat `victory_bow.bvh` (`kimodo-soma-rp-v1.1`, 50 diffusion steps, sentence-split prompt) playing in Blender 5.1.1.*
 
-</details>
+**BVH import & scale presets** — Import the latest generated BVH with quick scale presets (`0.001`, `0.01`, `0.1`, `1.0`) and rescale selected Kimodo armatures.
+
+![Real Blender 5.1.1 UI switching BVH Import Scale presets beside a 1.8 m reference post](examples/ui-02-scale-presets.gif)
+
+*Visual walkthrough of `BVH Import Scale` switching between `1.0`, `0.01` (matched beside a `1.8 m` reference post) and `0.001`.*
+
+**Rokoko-style helper-bone bake** — Recommended for mismatched/Mixamo rigs: builds target-rest helper bones, constrains the target, and bakes visual keyframes.
+
+![Real Blender 5.1.1 Retargeting panel scrolled to Apply Rokoko Style Retarget and Bake Retargeted Action with source, helper and target rigs](examples/ui-03-rokoko-retarget.gif)
+
+*Workflow demonstration showing source BVH skeleton, helper-bone stage and an original blocky target rig inside Blender 5.1.1.*
+
+**Rig transform, alignment & safety helpers** — Inspect and normalize Mixamo-style unapplied rotation/scale inside the current scene, use the lightweight Mixamo constraint fallback or optional [Simple Retarget Tool](https://github.com/cgvirus/Simple-Retarget-Tool-Blender) hook (non-Mixamo rigs), preview bone mapping, align source to target, apply conservative `Very Safe` retarget defaults, clear target animation, and bake actions.
+
+![Real Blender 5.1.1 Retargeting panel showing Check Rig Transforms, Normalize Mixamo Target Transform, Align Source To Target, Preview Bone Mapping and Very Safe Retarget Settings](examples/ui-04-transforms-safety.gif)
+
+*Workflow demonstration showing upright transform normalization and source-to-target alignment alongside the real **Retargeting** controls.*
+
+**Optional demo server controls** — Check or launch a local server on `127.0.0.1:7860` via your own `launch_demo.ps1`.
+
+![Real Blender 5.1.1 Kimodo Demo box showing Offline, Starting and Online status states for 127.0.0.1:7860](examples/ui-05-demo-server.gif)
+
+*UI status-state walkthrough illustrating `Check Kimodo Status` and `Start Kimodo Demo` (`launch_demo.ps1`).*
+
+### Kimodo Path Director 2.2.0 — Curve & constraint authoring
+
+**Draw, edit & fit routes over obstacles** — Author open, single-spline Poly or Bézier curves directly in the viewport, edit handles, and adjust routes over scene obstacles before exporting timed XZ waypoints.
+
+![Real Blender 5.1.1 Motion Path panel drawing an open curve and fitting it cleanly over two barrier blocks](examples/ui-06-path-draw-refit.gif)
+
+*Visual workflow demonstration of drawing an open curve and raising it over two viewport obstacles alongside the real **Motion Path** panel.*
+
+**Preview plan & generate along path** — Refresh the motion plan, inspect timing/heading and pose or limb targets, then run **Generate Along Path** through Kimodo Bridge.
+
+![Real Blender 5.1.1 Motion Path panel paired with a 5.87 m path-guided BVH scrubbing along its Blender curve](examples/ui-07-path-preview-generate.gif)
+
+*Locally generated `5.87 m` path-guided BVH scrubbing along its curve in Blender 5.1.1 with **Motion Path** open.*
 
 ## Install
 
