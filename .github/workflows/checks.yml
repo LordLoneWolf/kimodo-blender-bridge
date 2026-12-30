@@ -1,0 +1,51 @@
+name: Add-on checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile add-on scripts
+        run: python -m py_compile kimodo_bridge.py kimodo_path_director.py
+      - name: Verify bl_info metadata and repository files
+        shell: python
+        run: |
+          import ast
+          from pathlib import Path
+
+          for filename, expected_name in [
+              ("kimodo_bridge.py", "Kimodo Bridge"),
+              ("kimodo_path_director.py", "Kimodo Path Director"),
+          ]:
+              tree = ast.parse(Path(filename).read_text(encoding="utf-8"), filename=filename)
+              info = None
+              for node in tree.body:
+                  if isinstance(node, ast.Assign) and any(
+                      isinstance(t, ast.Name) and t.id == "bl_info" for t in node.targets
+                  ):
+                      info = ast.literal_eval(node.value)
+                      break
+              assert isinstance(info, dict), f"Missing bl_info in {filename}"
+              assert info["name"] == expected_name, info
+              assert len(info["version"]) == 3, info
+              assert len(info["blender"]) == 3, info
+
+          assert Path("LICENSE").is_file(), "LICENSE missing"
+          assert Path("README.md").is_file(), "README.md missing"
